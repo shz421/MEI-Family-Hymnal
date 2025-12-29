@@ -1,29 +1,42 @@
 package mei.family.hymnal;
 
-import android.animation.*;
+import android.animation.ArgbEvaluator;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.*;
+import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.*;
-import android.os.*;
-import android.util.*;
-import android.view.*;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.util.SparseBooleanArray;
+import android.util.TypedValue;
 import android.view.View;
-import android.view.animation.*;
-import android.widget.*;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.animation.Animation;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.ScaleAnimation;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Random;
 
 import mei.family.hymnal.Helpers.meiUtil;
 
@@ -45,8 +58,14 @@ public class SongActivity extends AppCompatActivity {
 
     private SharedPreferences color;
     private SharedPreferences background;
-    private SharedPreferences mohisham;
-    private Intent i = new Intent();
+    private SharedPreferences Mei;
+    private final Intent i = new Intent();
+    private LinearLayout linFab1, linFab2, linFab3;
+    private TextView textFab1, textFab2, textFab3;
+    private ImageView imgFab1, imgFab2, imgFab3;
+
+    {
+    }
 
     @Override
     protected void onCreate(Bundle _savedInstanceState) {
@@ -66,7 +85,7 @@ public class SongActivity extends AppCompatActivity {
         textview2 = findViewById(R.id.textview2);
         color = getSharedPreferences("color", Activity.MODE_PRIVATE);
         background = getSharedPreferences("background", Activity.MODE_PRIVATE);
-        mohisham = getSharedPreferences("mohisham", Activity.MODE_PRIVATE);
+        Mei = getSharedPreferences("MEI", Activity.MODE_PRIVATE);
 
         textview1.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -82,12 +101,7 @@ public class SongActivity extends AppCompatActivity {
                 fade_in.setDuration(300);
                 fade_in.setFillAfter(true);
                 _fab.startAnimation(fade_in);
-                if (_fab.getRotation() == 0) {
-                    _showCustom(true);
-                } else {
-                    _showCustom(false);
-                }
-                ;
+                _showCustom(_fab.getRotation() == 0);
             }
         });
     }
@@ -105,45 +119,45 @@ public class SongActivity extends AppCompatActivity {
         textview_key.setText(getIntent().getStringExtra("key"));
         zoom = 15;
         search = 0;
-        //All buttom sheet commands are repeated twice. Please be careful and keep a backup copy when modifying more block FAB_settings//
+
         _Fabs_Settings();
         _font();
-        if (mohisham.getString("mohisham", "").equals("Amiri")) {
+        if (Mei.getString("MEI", "").equals("Amiri")) {
 
         } else {
-            if (mohisham.getString("mohisham", "").equals("mohisham")) {
+            if (Mei.getString("MEI", "").equals("MEI")) {
 
             }
         }
         _text_color();
-        if (color.getString("mohisham", "").equals("blue")) {
+        if (color.getString("MEI", "").equals("blue")) {
 
         } else {
-            if (color.getString("mohisham", "").equals("red")) {
+            if (color.getString("MEI", "").equals("red")) {
 
             }
-            if (color.getString("mohisham", "").equals("green")) {
+            if (color.getString("MEI", "").equals("green")) {
 
             }
-            if (color.getString("mohisham", "").equals("white")) {
+            if (color.getString("MEI", "").equals("white")) {
 
             }
         }
         _background_color();
-        if (background.getString("mohisham", "").equals("brown")) {
+        if (background.getString("MEI", "").equals("brown")) {
 
         } else {
-            if (background.getString("mohisham", "").equals("grey")) {
+            if (background.getString("MEI", "").equals("grey")) {
 
             }
-            if (background.getString("mohisham", "").equals("white")) {
+            if (background.getString("MEI", "").equals("white")) {
 
             }
-            if (background.getString("mohisham", "").equals("purple")) {
+            if (background.getString("MEI", "").equals("purple")) {
 
             }
         }
-        //The default font and text color and background color appears for the first time when the app is launched//
+
         final ObjectAnimator animator = ObjectAnimator.ofInt(_fab, "backgroundTint", Color.rgb(0, 121, 107), Color.rgb(103, 58, 183));
         animator.setDuration(2000L);
         animator.setEvaluator(new ArgbEvaluator());
@@ -161,7 +175,7 @@ public class SongActivity extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
-        //If you don't want to save data, delete these blocks//
+
         _font();
         _text_color();
         _background_color();
@@ -182,7 +196,6 @@ public class SongActivity extends AppCompatActivity {
         _view.setBackground(gd);
     }
 
-
     public void _Ripple(final View _v) {
         int[] attrs = new int[]{android.R.attr.selectableItemBackgroundBorderless};
         android.content.res.TypedArray typedArray = this.obtainStyledAttributes(attrs);
@@ -191,7 +204,6 @@ public class SongActivity extends AppCompatActivity {
 
         _v.setClickable(true);
     }
-
 
     public void _showCustom(final boolean _show) {
         _fab.clearAnimation();
@@ -247,28 +259,26 @@ public class SongActivity extends AppCompatActivity {
         }
     }
 
-
     public void _removeView(final View _view) {
         if (_view.getParent() != null) ((ViewGroup) _view.getParent()).removeView(_view);
     }
 
-
     public void _Fabs_Settings() {
         View cv = getLayoutInflater().inflate(R.layout.custom_fabs_view, null);
 
-        linFab1 = (LinearLayout) cv.findViewById(R.id.lin1);
-        linFab2 = (LinearLayout) cv.findViewById(R.id.lin2);
-        linFab3 = (LinearLayout) cv.findViewById(R.id.lin3);
+        linFab1 = cv.findViewById(R.id.lin1);
+        linFab2 = cv.findViewById(R.id.lin2);
+        linFab3 = cv.findViewById(R.id.lin3);
 
-        textFab1 = (TextView) cv.findViewById(R.id.textview1);
-        textFab2 = (TextView) cv.findViewById(R.id.textview2);
-        textFab3 = (TextView) cv.findViewById(R.id.textview3);
+        textFab1 = cv.findViewById(R.id.textview1);
+        textFab2 = cv.findViewById(R.id.textview2);
+        textFab3 = cv.findViewById(R.id.textview3);
 
-        imgFab1 = (ImageView) cv.findViewById(R.id.imageview1);
-        imgFab2 = (ImageView) cv.findViewById(R.id.imageview2);
-        imgFab3 = (ImageView) cv.findViewById(R.id.imageview3);
+        imgFab1 = cv.findViewById(R.id.imageview1);
+        imgFab2 = cv.findViewById(R.id.imageview2);
+        imgFab3 = cv.findViewById(R.id.imageview3);
 
-        final LinearLayout l1 = (LinearLayout) cv.findViewById(R.id.linear1);
+        final LinearLayout l1 = cv.findViewById(R.id.linear1);
 
         _removeView(l1);
 
@@ -302,55 +312,55 @@ public class SongActivity extends AppCompatActivity {
                     bottomSheet.setBackgroundResource(android.R.color.transparent);
                 }
 
-                TextView t1 = (TextView) bottomSheetView.findViewById(R.id.t1);
+                TextView t1 = bottomSheetView.findViewById(R.id.t1);
 
-                TextView t2 = (TextView) bottomSheetView.findViewById(R.id.t2);
+                TextView t2 = bottomSheetView.findViewById(R.id.t2);
 
-                TextView t3 = (TextView) bottomSheetView.findViewById(R.id.t3);
+                TextView t3 = bottomSheetView.findViewById(R.id.t3);
 
-                TextView t4 = (TextView) bottomSheetView.findViewById(R.id.t4);
+                TextView t4 = bottomSheetView.findViewById(R.id.t4);
 
-                TextView text1 = (TextView) bottomSheetView.findViewById(R.id.text1);
+                TextView text1 = bottomSheetView.findViewById(R.id.text1);
 
-                TextView text4 = (TextView) bottomSheetView.findViewById(R.id.text4);
+                TextView text4 = bottomSheetView.findViewById(R.id.text4);
 
-                TextView bzin = (TextView) bottomSheetView.findViewById(R.id.bzin);
+                TextView bzin = bottomSheetView.findViewById(R.id.bzin);
 
-                TextView bzout = (TextView) bottomSheetView.findViewById(R.id.bzout);
+                TextView bzout = bottomSheetView.findViewById(R.id.bzout);
 
-                LinearLayout bg = (LinearLayout) bottomSheetView.findViewById(R.id.bg);
+                LinearLayout bg = bottomSheetView.findViewById(R.id.bg);
 
-                LinearLayout bg2 = (LinearLayout) bottomSheetView.findViewById(R.id.bg2);
+                LinearLayout bg2 = bottomSheetView.findViewById(R.id.bg2);
 
-                LinearLayout bg3 = (LinearLayout) bottomSheetView.findViewById(R.id.bg3);
+                LinearLayout bg3 = bottomSheetView.findViewById(R.id.bg3);
 
-                LinearLayout bg4 = (LinearLayout) bottomSheetView.findViewById(R.id.bg4);
+                LinearLayout bg4 = bottomSheetView.findViewById(R.id.bg4);
 
-                LinearLayout color1 = (LinearLayout) bottomSheetView.findViewById(R.id.color1);
+                LinearLayout color1 = bottomSheetView.findViewById(R.id.color1);
 
-                LinearLayout color2 = (LinearLayout) bottomSheetView.findViewById(R.id.color2);
+                LinearLayout color2 = bottomSheetView.findViewById(R.id.color2);
 
-                LinearLayout color3 = (LinearLayout) bottomSheetView.findViewById(R.id.color3);
+                LinearLayout color3 = bottomSheetView.findViewById(R.id.color3);
 
-                LinearLayout color4 = (LinearLayout) bottomSheetView.findViewById(R.id.color4);
+                LinearLayout color4 = bottomSheetView.findViewById(R.id.color4);
 
-                LinearLayout color5 = (LinearLayout) bottomSheetView.findViewById(R.id.color5);
+                LinearLayout color5 = bottomSheetView.findViewById(R.id.color5);
 
-                LinearLayout back1 = (LinearLayout) bottomSheetView.findViewById(R.id.back1);
+                LinearLayout back1 = bottomSheetView.findViewById(R.id.back1);
 
-                LinearLayout back2 = (LinearLayout) bottomSheetView.findViewById(R.id.back2);
+                LinearLayout back2 = bottomSheetView.findViewById(R.id.back2);
 
-                LinearLayout back3 = (LinearLayout) bottomSheetView.findViewById(R.id.back3);
+                LinearLayout back3 = bottomSheetView.findViewById(R.id.back3);
 
-                LinearLayout back4 = (LinearLayout) bottomSheetView.findViewById(R.id.back4);
+                LinearLayout back4 = bottomSheetView.findViewById(R.id.back4);
 
-                LinearLayout back5 = (LinearLayout) bottomSheetView.findViewById(R.id.back5);
+                LinearLayout back5 = bottomSheetView.findViewById(R.id.back5);
 
-                LinearLayout font1 = (LinearLayout) bottomSheetView.findViewById(R.id.font1);
+                LinearLayout font1 = bottomSheetView.findViewById(R.id.font1);
 
-                LinearLayout font4 = (LinearLayout) bottomSheetView.findViewById(R.id.font4);
+                LinearLayout font4 = bottomSheetView.findViewById(R.id.font4);
 
-                LinearLayout all = (LinearLayout) bottomSheetView.findViewById(R.id.all);
+                LinearLayout all = bottomSheetView.findViewById(R.id.all);
                 _advancedCorners(bzout, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bzin, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bg, "#EF5350", 30, 30, 30, 30);
@@ -390,73 +400,73 @@ public class SongActivity extends AppCompatActivity {
                 t4.setText("Text Font Selection");
                 color1.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "blue").commit();
+                        color.edit().putString("MEI", "blue").commit();
                         _text_color();
                     }
                 });
                 color2.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "green").commit();
+                        color.edit().putString("MEI", "green").commit();
                         _text_color();
                     }
                 });
                 color3.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "red").commit();
+                        color.edit().putString("MEI", "red").commit();
                         _text_color();
                     }
                 });
                 color4.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "white").commit();
+                        color.edit().putString("MEI", "white").commit();
                         _text_color();
                     }
                 });
                 color5.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "black").commit();
+                        color.edit().putString("MEI", "black").commit();
                         _text_color();
                     }
                 });
                 back1.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "brown").commit();
+                        background.edit().putString("MEI", "brown").commit();
                         _background_color();
                     }
                 });
                 back2.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "grey").commit();
+                        background.edit().putString("MEI", "grey").commit();
                         _background_color();
                     }
                 });
                 back3.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "white").commit();
+                        background.edit().putString("MEI", "white").commit();
                         _background_color();
                     }
                 });
                 back4.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "purple").commit();
+                        background.edit().putString("MEI", "purple").commit();
                         _background_color();
                     }
                 });
                 back5.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "Blue").commit();
+                        background.edit().putString("MEI", "Blue").commit();
                         _background_color();
                     }
                 });
                 text1.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        mohisham.edit().putString("mohisham", "Amiri").commit();
+                        Mei.edit().putString("MEI", "Amiri").commit();
                         _font();
                     }
                 });
                 text4.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        mohisham.edit().putString("mohisham", "mohisham").commit();
+                        Mei.edit().putString("MEI", "MEI").commit();
                         _font();
                     }
                 });
@@ -504,55 +514,55 @@ public class SongActivity extends AppCompatActivity {
                     bottomSheet.setBackgroundResource(android.R.color.transparent);
                 }
 
-                TextView t1 = (TextView) bottomSheetView.findViewById(R.id.t1);
+                TextView t1 = bottomSheetView.findViewById(R.id.t1);
 
-                TextView t2 = (TextView) bottomSheetView.findViewById(R.id.t2);
+                TextView t2 = bottomSheetView.findViewById(R.id.t2);
 
-                TextView t3 = (TextView) bottomSheetView.findViewById(R.id.t3);
+                TextView t3 = bottomSheetView.findViewById(R.id.t3);
 
-                TextView t4 = (TextView) bottomSheetView.findViewById(R.id.t4);
+                TextView t4 = bottomSheetView.findViewById(R.id.t4);
 
-                TextView text1 = (TextView) bottomSheetView.findViewById(R.id.text1);
+                TextView text1 = bottomSheetView.findViewById(R.id.text1);
 
-                TextView text4 = (TextView) bottomSheetView.findViewById(R.id.text4);
+                TextView text4 = bottomSheetView.findViewById(R.id.text4);
 
-                TextView bzin = (TextView) bottomSheetView.findViewById(R.id.bzin);
+                TextView bzin = bottomSheetView.findViewById(R.id.bzin);
 
-                TextView bzout = (TextView) bottomSheetView.findViewById(R.id.bzout);
+                TextView bzout = bottomSheetView.findViewById(R.id.bzout);
 
-                LinearLayout bg = (LinearLayout) bottomSheetView.findViewById(R.id.bg);
+                LinearLayout bg = bottomSheetView.findViewById(R.id.bg);
 
-                LinearLayout bg2 = (LinearLayout) bottomSheetView.findViewById(R.id.bg2);
+                LinearLayout bg2 = bottomSheetView.findViewById(R.id.bg2);
 
-                LinearLayout bg3 = (LinearLayout) bottomSheetView.findViewById(R.id.bg3);
+                LinearLayout bg3 = bottomSheetView.findViewById(R.id.bg3);
 
-                LinearLayout bg4 = (LinearLayout) bottomSheetView.findViewById(R.id.bg4);
+                LinearLayout bg4 = bottomSheetView.findViewById(R.id.bg4);
 
-                LinearLayout color1 = (LinearLayout) bottomSheetView.findViewById(R.id.color1);
+                LinearLayout color1 = bottomSheetView.findViewById(R.id.color1);
 
-                LinearLayout color2 = (LinearLayout) bottomSheetView.findViewById(R.id.color2);
+                LinearLayout color2 = bottomSheetView.findViewById(R.id.color2);
 
-                LinearLayout color3 = (LinearLayout) bottomSheetView.findViewById(R.id.color3);
+                LinearLayout color3 = bottomSheetView.findViewById(R.id.color3);
 
-                LinearLayout color4 = (LinearLayout) bottomSheetView.findViewById(R.id.color4);
+                LinearLayout color4 = bottomSheetView.findViewById(R.id.color4);
 
-                LinearLayout color5 = (LinearLayout) bottomSheetView.findViewById(R.id.color5);
+                LinearLayout color5 = bottomSheetView.findViewById(R.id.color5);
 
-                LinearLayout back1 = (LinearLayout) bottomSheetView.findViewById(R.id.back1);
+                LinearLayout back1 = bottomSheetView.findViewById(R.id.back1);
 
-                LinearLayout back2 = (LinearLayout) bottomSheetView.findViewById(R.id.back2);
+                LinearLayout back2 = bottomSheetView.findViewById(R.id.back2);
 
-                LinearLayout back3 = (LinearLayout) bottomSheetView.findViewById(R.id.back3);
+                LinearLayout back3 = bottomSheetView.findViewById(R.id.back3);
 
-                LinearLayout back4 = (LinearLayout) bottomSheetView.findViewById(R.id.back4);
+                LinearLayout back4 = bottomSheetView.findViewById(R.id.back4);
 
-                LinearLayout back5 = (LinearLayout) bottomSheetView.findViewById(R.id.back5);
+                LinearLayout back5 = bottomSheetView.findViewById(R.id.back5);
 
-                LinearLayout font1 = (LinearLayout) bottomSheetView.findViewById(R.id.font1);
+                LinearLayout font1 = bottomSheetView.findViewById(R.id.font1);
 
-                LinearLayout font4 = (LinearLayout) bottomSheetView.findViewById(R.id.font4);
+                LinearLayout font4 = bottomSheetView.findViewById(R.id.font4);
 
-                LinearLayout all = (LinearLayout) bottomSheetView.findViewById(R.id.all);
+                LinearLayout all = bottomSheetView.findViewById(R.id.all);
                 _advancedCorners(bzout, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bzin, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bg, "#673AB7", 30, 30, 30, 30);
@@ -592,73 +602,73 @@ public class SongActivity extends AppCompatActivity {
                 t4.setText("Text Font Selection");
                 color1.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "blue").commit();
+                        color.edit().putString("MEI", "blue").commit();
                         _text_color();
                     }
                 });
                 color2.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "green").commit();
+                        color.edit().putString("MEI", "green").commit();
                         _text_color();
                     }
                 });
                 color3.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "red").commit();
+                        color.edit().putString("MEI", "red").commit();
                         _text_color();
                     }
                 });
                 color4.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "white").commit();
+                        color.edit().putString("MEI", "white").commit();
                         _text_color();
                     }
                 });
                 color5.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        color.edit().putString("mohisham", "black").commit();
+                        color.edit().putString("MEI", "black").commit();
                         _text_color();
                     }
                 });
                 back1.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "brown").commit();
+                        background.edit().putString("MEI", "brown").commit();
                         _background_color();
                     }
                 });
                 back2.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "grey").commit();
+                        background.edit().putString("MEI", "grey").commit();
                         _background_color();
                     }
                 });
                 back3.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "white").commit();
+                        background.edit().putString("MEI", "white").commit();
                         _background_color();
                     }
                 });
                 back4.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "purple").commit();
+                        background.edit().putString("MEI", "purple").commit();
                         _background_color();
                     }
                 });
                 back5.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("mohisham", "Blue").commit();
+                        background.edit().putString("MEI", "Blue").commit();
                         _background_color();
                     }
                 });
                 text1.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        mohisham.edit().putString("mohisham", "Amiri").commit();
+                        Mei.edit().putString("MEI", "Amiri").commit();
                         _font();
                     }
                 });
                 text4.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        mohisham.edit().putString("mohisham", "mohisham").commit();
+                        Mei.edit().putString("MEI", "MEI").commit();
                         _font();
                     }
                 });
@@ -690,7 +700,8 @@ public class SongActivity extends AppCompatActivity {
         textFab2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((ClipboardManager) getSystemService(getApplicationContext().CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", textview1.getText().toString().concat(textview2.getText().toString())));
+                getApplicationContext();
+                ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", textview1.getText().toString().concat(textview2.getText().toString())));
                 meiUtil.showMessage(getApplicationContext(), "copied");
                 _showCustom(false);
             }
@@ -698,7 +709,8 @@ public class SongActivity extends AppCompatActivity {
         imgFab2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                ((ClipboardManager) getSystemService(getApplicationContext().CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", textview1.getText().toString().concat(textview2.getText().toString())));
+                getApplicationContext();
+                ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", textview1.getText().toString().concat(textview2.getText().toString())));
                 meiUtil.showMessage(getApplicationContext(), "copied");
                 _showCustom(false);
             }
@@ -737,32 +749,20 @@ public class SongActivity extends AppCompatActivity {
         linFab3.setAlpha(0);
     }
 
-
     public void _setup(final View _a, final String _b) {
-        _setRipple(_a, _b, meiUtil.getDip(getApplicationContext(), (int) (18)), "#FFFFFF");
+        _setRipple(_a, _b, meiUtil.getDip(getApplicationContext(), 18), "#FFFFFF");
         _a.setElevation(4f);
     }
-
 
     public void _init() {
     }
 
-    private LinearLayout linFab1, linFab2, linFab3;
-
-    private TextView textFab1, textFab2, textFab3;
-
-    private ImageView imgFab1, imgFab2, imgFab3;
-
-    {
-    }
-
-
     public void _font() {
-        if (mohisham.getString("mohisham", "").equals("Amiri")) {
+        if (Mei.getString("MEI", "").equals("Amiri")) {
             textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zaw.ttf"), 1);
             textview2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zaw.ttf"), 0);
         } else {
-            if (mohisham.getString("mohisham", "").equals("mohisham")) {
+            if (Mei.getString("MEI", "").equals("MEI")) {
                 textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 1);
                 textview2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 0);
             }
@@ -771,27 +771,27 @@ public class SongActivity extends AppCompatActivity {
 
 
     public void _text_color() {
-        if (color.getString("mohisham", "").equals("blue")) {
+        if (color.getString("MEI", "").equals("blue")) {
             textview1.setTextColor(0xFF2196F3);
             textview_key.setTextColor(0xFF2196F3);
             textview2.setTextColor(0xFF2196F3);
         } else {
-            if (color.getString("mohisham", "").equals("red")) {
+            if (color.getString("MEI", "").equals("red")) {
                 textview_key.setTextColor(0xFFF44336);
                 textview1.setTextColor(0xFFF44336);
                 textview2.setTextColor(0xFFF44336);
             }
-            if (color.getString("mohisham", "").equals("green")) {
+            if (color.getString("MEI", "").equals("green")) {
                 textview1.setTextColor(0xFF00C853);
                 textview_key.setTextColor(0xFF00C853);
                 textview2.setTextColor(0xFF00C853);
             }
-            if (color.getString("mohisham", "").equals("white")) {
+            if (color.getString("MEI", "").equals("white")) {
                 textview1.setTextColor(0xFFFFFFFF);
                 textview_key.setTextColor(0xFFFFFFFF);
                 textview2.setTextColor(0xFFFFFFFF);
             }
-            if (color.getString("mohisham", "").equals("black")) {
+            if (color.getString("MEI", "").equals("black")) {
                 textview1.setTextColor(0xFF000000);
                 textview_key.setTextColor(0xFF000000);
                 textview2.setTextColor(0xFF000000);
@@ -803,7 +803,7 @@ public class SongActivity extends AppCompatActivity {
     public void _background_color() {
         //Use this site to convert Hex colors to Rbg//
         //https://www.rapidtables.com/convert/color/hex-to-rgb.html//
-        if (background.getString("mohisham", "").equals("brown")) {
+        if (background.getString("MEI", "").equals("brown")) {
             Window w = SongActivity.this.getWindow();
             w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
             w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -823,7 +823,7 @@ public class SongActivity extends AppCompatActivity {
             });
             animator.start();
         } else {
-            if (background.getString("mohisham", "").equals("grey")) {
+            if (background.getString("MEI", "").equals("grey")) {
                 Window w = SongActivity.this.getWindow();
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -843,7 +843,7 @@ public class SongActivity extends AppCompatActivity {
                 });
                 animator.start();
             }
-            if (background.getString("mohisham", "").equals("white")) {
+            if (background.getString("MEI", "").equals("white")) {
                 Window w = SongActivity.this.getWindow();
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -863,7 +863,7 @@ public class SongActivity extends AppCompatActivity {
                 });
                 animator.start();
             }
-            if (background.getString("mohisham", "").equals("purple")) {
+            if (background.getString("MEI", "").equals("purple")) {
                 Window w = SongActivity.this.getWindow();
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -883,7 +883,7 @@ public class SongActivity extends AppCompatActivity {
                 });
                 animator.start();
             }
-            if (background.getString("mohisham", "").equals("Blue")) {
+            if (background.getString("MEI", "").equals("Blue")) {
                 Window w = SongActivity.this.getWindow();
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
@@ -929,7 +929,6 @@ public class SongActivity extends AppCompatActivity {
 
         try {
             Typeface typeace = Typeface.createFromAsset(getAssets(), FONT);
-            ;
 
             if ((v instanceof ViewGroup)) {
                 ViewGroup vg = (ViewGroup) v;
@@ -953,7 +952,6 @@ public class SongActivity extends AppCompatActivity {
         } catch (Exception e) {
             showMessage(e.toString());
         }
-        ;
 
     }
 
@@ -965,14 +963,14 @@ public class SongActivity extends AppCompatActivity {
 
     @Deprecated
     public int getLocationX(View _v) {
-        int _location[] = new int[2];
+        int[] _location = new int[2];
         _v.getLocationInWindow(_location);
         return _location[0];
     }
 
     @Deprecated
     public int getLocationY(View _v) {
-        int _location[] = new int[2];
+        int[] _location = new int[2];
         _v.getLocationInWindow(_location);
         return _location[1];
     }

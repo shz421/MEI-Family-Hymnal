@@ -1,4 +1,5 @@
 package mei.family.hymnal.Helpers;
+
 import android.app.*;
 import android.content.*;
 import android.graphics.drawable.*;
@@ -132,7 +133,7 @@ public class meiUtil {
         byte[] _buf = new byte[1024];
         int _i;
         try {
-            while ((_i = _inputStream.read(_buf)) != -1){
+            while ((_i = _inputStream.read(_buf)) != -1) {
                 _outputStream.write(_buf, 0, _i);
             }
             _outputStream.close();
@@ -156,6 +157,7 @@ public class meiUtil {
     public static void showMessage(Context _context, String _s) {
         Toast.makeText(_context, _s, Toast.LENGTH_SHORT).show();
     }
+
     public static int getLocationX(View _view) {
         int _location[] = new int[2];
         _view.getLocationInWindow(_location);

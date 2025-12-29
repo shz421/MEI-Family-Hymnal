@@ -21,7 +21,7 @@
 16
 17    <application
 17-->C:\Users\TY Computers\Downloads\Mei_Kor_new\app\src\main\AndroidManifest.xml:6:5-49:19
-18        android:name="mei.family.hymnal.SketchApplication"
+18        android:name="mei.family.hymnal.Helpers.mei_songs"
 18-->C:\Users\TY Computers\Downloads\Mei_Kor_new\app\src\main\AndroidManifest.xml:7:9-42
 19        android:allowBackup="true"
 19-->C:\Users\TY Computers\Downloads\Mei_Kor_new\app\src\main\AndroidManifest.xml:8:9-35

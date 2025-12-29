@@ -20,16 +20,16 @@
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\ic_search_white.png"
     },
     {
+        "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_settings.png.flat",
+        "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\settings.png"
+    },
+    {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_ic_create_white.png.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\ic_create_white.png"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_settings.xml.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\settings.xml"
-    },
-    {
-        "merged": "mei.family.hymnal.app-debug-31:/mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "mei.family.hymnal.app-main-33:/mipmap-xhdpi/ic_launcher.png"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_song.xml.flat",
@@ -44,6 +44,10 @@
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\mipmap-xhdpi\\ic_launcher.png"
     },
     {
+        "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_copy.png.flat",
+        "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\copy.png"
+    },
+    {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_songs.xml.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\songs.xml"
     },
@@ -56,8 +60,16 @@
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\favourite.xml"
     },
     {
+        "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_mei_splash_screen.png.flat",
+        "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\mei_splash_screen.png"
+    },
+    {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_hcc_logo.png.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\hcc_logo.png"
+    },
+    {
+        "merged": "mei.family.hymnal.app-debug-31:/layout_search.xml.flat",
+        "source": "mei.family.hymnal.app-main-33:/layout/search.xml"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_search.xml.flat",
@@ -94,6 +106,10 @@
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_debug.xml.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\debug.xml"
+    },
+    {
+        "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_share.png.flat",
+        "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\share.png"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_ic_headset_white.png.flat",

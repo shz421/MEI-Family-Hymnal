@@ -18,15 +18,18 @@ import android.view.animation.*;
 import android.webkit.*;
 import android.widget.*;
 import android.widget.TextView;
+
 import androidx.annotation.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+
 import java.io.*;
 import java.text.*;
 import java.util.*;
 import java.util.regex.*;
+
 import org.json.*;
 
 public class DebugActivity extends AppCompatActivity {
@@ -56,14 +59,14 @@ public class DebugActivity extends AppCompatActivity {
 
     @Deprecated
     public int getLocationX(View _v) {
-        int _location[] = new int[2];
+        int[] _location = new int[2];
         _v.getLocationInWindow(_location);
         return _location[0];
     }
 
     @Deprecated
     public int getLocationY(View _v) {
-        int _location[] = new int[2];
+        int[] _location = new int[2];
         _v.getLocationInWindow(_location);
         return _location[1];
     }
@@ -80,7 +83,7 @@ public class DebugActivity extends AppCompatActivity {
         SparseBooleanArray _arr = _list.getCheckedItemPositions();
         for (int _iIdx = 0; _iIdx < _arr.size(); _iIdx++) {
             if (_arr.valueAt(_iIdx))
-                _result.add((double)_arr.keyAt(_iIdx));
+                _result.add((double) _arr.keyAt(_iIdx));
         }
         return _result;
     }

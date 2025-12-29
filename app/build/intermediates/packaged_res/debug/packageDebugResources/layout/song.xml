@@ -65,5 +65,5 @@
 		android:layout_height="wrap_content"
 		android:layout_margin="16dp"
 		android:layout_gravity="right|bottom"
-		app:srcCompat="@drawable/ic_create_white" />
+		app:srcCompat="@drawable/settings" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

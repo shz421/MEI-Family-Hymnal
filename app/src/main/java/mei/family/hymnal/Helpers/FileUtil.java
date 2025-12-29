@@ -302,7 +302,7 @@ public class FileUtil {
         if (path != null) {
             try {
                 return URLDecoder.decode(path, "UTF-8");
-            } catch(Exception e) {
+            } catch (Exception e) {
                 return null;
             }
         }

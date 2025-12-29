@@ -15,7 +15,7 @@
     <uses-permission android:name="mei.family.hymnal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
-        android:name="mei.family.hymnal.SketchApplication"
+        android:name="mei.family.hymnal.Helpers.mei_songs"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
