@@ -1,0 +1,44 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical">
+	<LinearLayout
+		android:id="@+id/linear_status_bar"
+		android:layout_width="match_parent"
+		android:layout_height="24dp"
+		android:background="@android:color/transparent"
+		android:orientation="horizontal" />
+	<com.google.android.material.textfield.TextInputLayout
+		android:id="@+id/textinputlayout1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="15dp"
+		android:layout_marginRight="15dp"
+		android:layout_gravity="center_horizontal|center_vertical"
+		style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+		app:boxBackgroundMode="outline"
+		app:boxStrokeColor="#29b6f6">
+		<EditText
+			android:id="@+id/searchEditText"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:padding="8dp"
+			android:gravity="center_vertical"
+			android:textSize="16sp"
+			android:textColor="#000000"
+			android:hint="Search Books by Author or Title"
+			android:textColorHint="#000000" />
+	</com.google.android.material.textfield.TextInputLayout>
+	<ListView
+		android:id="@+id/listview1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:padding="8dp"
+		android:dividerHeight="0dp"
+		android:divider="@null"
+		android:choiceMode="none"
+		tools:listitem="@layout/songs" />
+</LinearLayout>
