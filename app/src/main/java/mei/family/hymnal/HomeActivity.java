@@ -21,7 +21,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -35,21 +34,10 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Random;
-import java.util.Timer;
 import java.util.TimerTask;
 
 public class HomeActivity extends AppCompatActivity {
 
-    private final Timer _timer = new Timer();
-
-    private final HashMap<String, Object> m = new HashMap<>();
-    private final String FONT = "";
-    private final double search = 0;
-    private final double length = 0;
-    private final String value = "";
-    private final double number = 0;
-    private final double can_go_back = 0;
     private final ArrayList<HashMap<String, Object>> datalist = new ArrayList<>();
     private final Intent go = new Intent();
     private HashMap<String, Object> data = new HashMap<>();
@@ -131,7 +119,6 @@ public class HomeActivity extends AppCompatActivity {
         listview1.setAdapter(new Listview1Adapter(datalist));
         ((BaseAdapter) listview1.getAdapter()).notifyDataSetChanged();
         linear_gone.setVisibility(View.GONE);
-        String save = new Gson().toJson(datalist);
         listview1.setVerticalScrollBarEnabled(false);
         listview1.setHorizontalScrollBarEnabled(false);
         listview1.setFastScrollEnabled(false);
@@ -139,11 +126,20 @@ public class HomeActivity extends AppCompatActivity {
         listview1.setDivider(null);
         listview1.setDividerHeight(0);
         if (MEI.getString("MEI", "").equals("Amiri")) {
-            textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zaw.ttf"), 1);
+            textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zawgyi.ttf"), 1);
         } else {
             if (MEI.getString("MEI", "").equals("MEI")) {
-                textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 1);
+                textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/unicode.ttf"), 1);
             }
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (listview1.getAdapter() != null) {
+            ((BaseAdapter) listview1.getAdapter()).notifyDataSetChanged();
         }
     }
 
@@ -155,17 +151,13 @@ public class HomeActivity extends AppCompatActivity {
     public void _advancedCorners(final View _view, final String _color, final double _n1, final double _n2, final double _n3, final double _n4) {
         android.graphics.drawable.GradientDrawable gd = new android.graphics.drawable.GradientDrawable();
         gd.setColor(Color.parseColor(_color));
-
         gd.setCornerRadii(new float[]{(int) _n1, (int) _n1, (int) _n2, (int) _n2, (int) _n4, (int) _n4, (int) _n3, (int) _n3});
-
         _view.setBackground(gd);
     }
-
 
     public void _setElevation(final View _v, final double _n) {
         _v.setElevation((float) _n);
     }
-
 
     public String _loadFromAsset() {
         String result = null;
@@ -181,9 +173,7 @@ public class HomeActivity extends AppCompatActivity {
             return null;
         }
         return result;
-
     }
-
 
     public void _GettingData() {
         try {
@@ -201,13 +191,10 @@ public class HomeActivity extends AppCompatActivity {
 
                 }
             }
-            listview1.setAdapter(new Listview1Adapter(datalist));
-            ((BaseAdapter) listview1.getAdapter()).notifyDataSetChanged();
         } catch (Exception e) {
 
         }
     }
-
 
     public void _setFullscreen() {
         try {
@@ -226,7 +213,7 @@ public class HomeActivity extends AppCompatActivity {
                             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                            | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR // Forces black icons on the status bar
+                            | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
             );
 
         } catch (Exception e) {
@@ -234,41 +221,12 @@ public class HomeActivity extends AppCompatActivity {
         }
     }
 
-
     public void _AddingJsonToList(final String _Key, final String _Title, final String _Body) {
-        String Key = _Key;
-        String Title = _Title;
-        String Body = _Body;
         data = new HashMap<>();
         data.put("Key", _Key);
         data.put("Title", _Title);
         data.put("Body", _Body);
         datalist.add(data);
-    }
-
-    @Deprecated
-    public void showMessage(String _s) {
-        Toast.makeText(getApplicationContext(), _s, Toast.LENGTH_SHORT).show();
-    }
-
-    @Deprecated
-    public int getLocationX(View _v) {
-        int[] _location = new int[2];
-        _v.getLocationInWindow(_location);
-        return _location[0];
-    }
-
-    @Deprecated
-    public int getLocationY(View _v) {
-        int[] _location = new int[2];
-        _v.getLocationInWindow(_location);
-        return _location[1];
-    }
-
-    @Deprecated
-    public int getRandom(int _min, int _max) {
-        Random random = new Random();
-        return random.nextInt(_max - _min + 1) + _min;
     }
 
     @Deprecated
@@ -338,8 +296,10 @@ public class HomeActivity extends AppCompatActivity {
             fade_in.setDuration(300);
             fade_in.setFillAfter(true);
             linear1.startAnimation(fade_in);
+
             title.setText(_data.get(_position).get("Title").toString());
-            title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 0);
+            title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/unicode.ttf"), 0);
+
             linear1.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View _view) {
@@ -354,12 +314,78 @@ public class HomeActivity extends AppCompatActivity {
                     startActivity(go);
                 }
             });
+
+
+            SharedPreferences favorites = getSharedPreferences("FAVORITES", Activity.MODE_PRIVATE);
+            String songId = _data.get(_position).get("Title").toString();
+            String favoriteKey = "fav_" + songId;
+            boolean isFavorite = favorites.contains(favoriteKey);
+
+
+            imageview2.setImageResource(R.drawable.favorite);
+            if (isFavorite) {
+                imageview2.setColorFilter(Color.parseColor("#EF5350"));
+            } else {
+                imageview2.setColorFilter(Color.parseColor("#757575"));
+            }
+
+            imageview2.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    // USE TITLE AS UNIQUE ID
+                    String songId = _data.get(_position).get("Title").toString();
+                    String songTitle = _data.get(_position).get("Title").toString();
+                    String songBody = _data.get(_position).get("Body").toString();
+                    String songKey = _data.get(_position).get("Key").toString();
+
+                    SharedPreferences favorites = getSharedPreferences("FAVORITES", Activity.MODE_PRIVATE);
+                    SharedPreferences.Editor editor = favorites.edit();
+                    String favoriteKey = "fav_" + songId;
+
+                    boolean isFavorite = favorites.contains(favoriteKey);
+
+                    if (isFavorite) {
+
+                        editor.remove(favoriteKey);
+                        editor.apply();
+
+                        imageview2.setColorFilter(Color.parseColor("#757575"));
+                        android.widget.Toast.makeText(getApplicationContext(), "Removed from favorites", android.widget.Toast.LENGTH_SHORT).show();
+                    } else {
+
+                        try {
+                            JSONObject favSong = new JSONObject();
+                            favSong.put("Key", songKey);
+                            favSong.put("Title", songTitle);
+                            favSong.put("Body", songBody);
+
+                            editor.putString(favoriteKey, favSong.toString());
+                            editor.apply();
+
+                            imageview2.setColorFilter(Color.parseColor("#EF5350"));
+                            android.widget.Toast.makeText(getApplicationContext(), "Added to favorites", android.widget.Toast.LENGTH_SHORT).show();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+
+                    ScaleAnimation scale = new ScaleAnimation(1f, 1.3f, 1f, 1.3f,
+                            Animation.RELATIVE_TO_SELF, 0.5f, Animation.RELATIVE_TO_SELF, 0.5f);
+                    scale.setDuration(200);
+                    scale.setRepeatCount(1);
+                    scale.setRepeatMode(Animation.REVERSE);
+                    imageview2.startAnimation(scale);
+                }
+            });
+
             _setElevation(linear1, 5);
+
             if (MEI.getString("MEI", "").equals("Amiri")) {
-                title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zaw.ttf"), 0);
+                title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zawgyi.ttf"), 0);
             } else {
                 if (MEI.getString("MEI", "").equals("MEI")) {
-                    title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 0);
+                    title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/unicode.ttf"), 0);
                 }
             }
 

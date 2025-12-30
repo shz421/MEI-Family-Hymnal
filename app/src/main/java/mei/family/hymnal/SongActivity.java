@@ -759,12 +759,12 @@ public class SongActivity extends AppCompatActivity {
 
     public void _font() {
         if (Mei.getString("MEI", "").equals("Amiri")) {
-            textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zaw.ttf"), 1);
-            textview2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zaw.ttf"), 0);
+            textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zawgyi.ttf"), 1);
+            textview2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zawgyi.ttf"), 0);
         } else {
             if (Mei.getString("MEI", "").equals("MEI")) {
-                textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 1);
-                textview2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 0);
+                textview1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/unicode.ttf"), 1);
+                textview2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/unicode.ttf"), 0);
             }
         }
     }

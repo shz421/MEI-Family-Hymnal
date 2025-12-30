@@ -280,7 +280,7 @@ public class SearchActivity extends AppCompatActivity {
             fade_in.setFillAfter(true);
             linear1.startAnimation(fade_in);
             title.setText(_data.get(_position).get("Title").toString());
-            title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/uni.ttf"), 0);
+            title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/unicode.ttf"), 0);
             linear1.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View _view) {
@@ -295,7 +295,7 @@ public class SearchActivity extends AppCompatActivity {
                 }
             });
             if (MEI.getString("MEI", "").equals("Amiri")) {
-                title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zaw.ttf"), 0);
+                title.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/zawgyi.ttf"), 0);
             } else {
                 if (MEI.getString("MEI", "").equals("MEI")) {
 
