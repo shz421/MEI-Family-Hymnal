@@ -13,6 +13,7 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.view.animation.Animation;
 import android.view.animation.ScaleAnimation;
 import android.widget.BaseAdapter;
@@ -62,6 +63,7 @@ public class SearchActivity extends AppCompatActivity {
         super.onCreate(_savedInstanceState);
         setContentView(R.layout.search);
         initialize(_savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         initializeLogic();
     }
 
@@ -292,6 +294,54 @@ public class SearchActivity extends AppCompatActivity {
                     go.putExtra("body", _data.get(_position).get("Body").toString());
                     go.setClass(getApplicationContext(), SongActivity.class);
                     startActivity(go);
+                }
+            });
+            imageview2.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    String songId = _data.get(_position).get("Title").toString();
+                    String songTitle = _data.get(_position).get("Title").toString();
+                    String songBody = _data.get(_position).get("Body").toString();
+                    String songKey = _data.get(_position).get("Key").toString();
+
+                    SharedPreferences favorites = getSharedPreferences("FAVORITES", Activity.MODE_PRIVATE);
+                    SharedPreferences.Editor editor = favorites.edit();
+                    String favoriteKey = "fav_" + songId;
+
+                    boolean isFavorite = favorites.contains(favoriteKey);
+
+                    if (isFavorite) {
+
+                        editor.remove(favoriteKey);
+                        editor.apply();
+
+                        imageview2.setColorFilter(Color.parseColor("#757575"));
+                        android.widget.Toast.makeText(getApplicationContext(), "Removed from favorites", android.widget.Toast.LENGTH_SHORT).show();
+                    } else {
+
+                        try {
+                            JSONObject favSong = new JSONObject();
+                            favSong.put("Key", songKey);
+                            favSong.put("Title", songTitle);
+                            favSong.put("Body", songBody);
+
+                            editor.putString(favoriteKey, favSong.toString());
+                            editor.apply();
+
+                            imageview2.setColorFilter(Color.parseColor("#EF5350"));
+                            android.widget.Toast.makeText(getApplicationContext(), "Added to favorites", android.widget.Toast.LENGTH_SHORT).show();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+
+                    ScaleAnimation scale = new ScaleAnimation(1f, 1.3f, 1f, 1.3f,
+                            Animation.RELATIVE_TO_SELF, 0.5f, Animation.RELATIVE_TO_SELF, 0.5f);
+                    scale.setDuration(200);
+                    scale.setRepeatCount(1);
+                    scale.setRepeatMode(Animation.REVERSE);
+                    imageview2.startAnimation(scale);
                 }
             });
             if (MEI.getString("MEI", "").equals("Amiri")) {

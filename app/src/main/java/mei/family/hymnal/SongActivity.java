@@ -72,6 +72,7 @@ public class SongActivity extends AppCompatActivity {
         super.onCreate(_savedInstanceState);
         setContentView(R.layout.song);
         initialize(_savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         initializeLogic();
     }
 

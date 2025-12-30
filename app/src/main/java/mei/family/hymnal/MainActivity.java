@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(_savedInstanceState);
         setContentView(R.layout.main);
         initialize(_savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         initializeLogic();
     }
 

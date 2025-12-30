@@ -59,6 +59,7 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(_savedInstanceState);
         setContentView(R.layout.home);
         initialize(_savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         initializeLogic();
     }
 
@@ -332,7 +333,6 @@ public class HomeActivity extends AppCompatActivity {
             imageview2.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    // USE TITLE AS UNIQUE ID
                     String songId = _data.get(_position).get("Title").toString();
                     String songTitle = _data.get(_position).get("Title").toString();
                     String songBody = _data.get(_position).get("Body").toString();

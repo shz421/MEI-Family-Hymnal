@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.SparseBooleanArray;
+import android.view.WindowManager;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -30,10 +31,10 @@ import java.util.Random;
 
 public class FavouriteActivity extends AppCompatActivity {
 
-    private LinearLayout linear1;
-    private ListView listview1;
     private final Intent go = new Intent();
     private final ArrayList<HashMap<String, Object>> datalist = new ArrayList<>();
+    private LinearLayout linear1;
+    private ListView listview1;
     private SharedPreferences MEI;
 
     @Override
@@ -41,6 +42,7 @@ public class FavouriteActivity extends AppCompatActivity {
         super.onCreate(_savedInstanceState);
         setContentView(R.layout.favourite);
         initialize(_savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         initializeLogic();
     }
 
