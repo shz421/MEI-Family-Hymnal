@@ -4,13 +4,9 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
 	android:orientation="vertical">
-	<LinearLayout
-		android:id="@+id/linear_status_bar"
-		android:layout_width="match_parent"
-		android:layout_height="28dp"
-		android:background="@android:color/transparent"
-		android:orientation="horizontal" />
+
 	<com.google.android.material.textfield.TextInputLayout
 		android:id="@+id/textinputlayout1"
 		android:layout_width="match_parent"
@@ -40,5 +36,5 @@
 		android:dividerHeight="0dp"
 		android:divider="@null"
 		android:choiceMode="none"
-		tools:listitem="@layout/songs" />
+		tools:listitem="@layout/custom_fav" />
 </LinearLayout>

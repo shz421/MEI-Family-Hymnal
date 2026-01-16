@@ -6,6 +6,7 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -33,12 +34,11 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.Random;
-
-import mei.family.hymnal.Helpers.meiUtil;
 
 public class SongActivity extends AppCompatActivity {
 
@@ -64,8 +64,6 @@ public class SongActivity extends AppCompatActivity {
     private TextView textFab1, textFab2, textFab3;
     private ImageView imgFab1, imgFab2, imgFab3;
 
-    {
-    }
 
     @Override
     protected void onCreate(Bundle _savedInstanceState) {
@@ -197,14 +195,6 @@ public class SongActivity extends AppCompatActivity {
         _view.setBackground(gd);
     }
 
-    public void _Ripple(final View _v) {
-        int[] attrs = new int[]{android.R.attr.selectableItemBackgroundBorderless};
-        android.content.res.TypedArray typedArray = this.obtainStyledAttributes(attrs);
-        int backgroundResource = typedArray.getResourceId(0, 0);
-        _v.setBackgroundResource(backgroundResource);
-
-        _v.setClickable(true);
-    }
 
     public void _showCustom(final boolean _show) {
         _fab.clearAnimation();
@@ -266,7 +256,6 @@ public class SongActivity extends AppCompatActivity {
 
     public void _Fabs_Settings() {
         View cv = getLayoutInflater().inflate(R.layout.custom_fabs_view, null);
-
         linFab1 = cv.findViewById(R.id.lin1);
         linFab2 = cv.findViewById(R.id.lin2);
         linFab3 = cv.findViewById(R.id.lin3);
@@ -284,34 +273,40 @@ public class SongActivity extends AppCompatActivity {
         _removeView(l1);
 
         ((ViewGroup) _fab.getParent()).addView(l1);
-        _setup(textFab1, "#FFFFFF");
-        _setup(textFab2, "#FFFFFF");
-        _setup(textFab3, "#FFFFFF");
+        _setup(textFab1, "#42a7b9");
+        _setup(textFab2, "#42a7b9");
+        _setup(textFab3, "#42a7b9");
 
-        _setup(imgFab1, "#FFFFFF");
-        _setup(imgFab2, "#FFFFFF");
-        _setup(imgFab3, "#FFFFFF");
+        _setup(imgFab1, "#42a7b9");
+        _setup(imgFab2, "#42a7b9");
+        _setup(imgFab3, "#42a7b9");
         textFab1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/mue.ttf"), 1);
         textFab2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/mue.ttf"), 1);
         textFab3.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/mue.ttf"), 1);
         textFab1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                final com.google.android.material.bottomsheet.BottomSheetDialog bottomSheetDialog = new com.google.android.material.bottomsheet.BottomSheetDialog(SongActivity.this);
+                final BottomSheetDialog bottomSheetDialog =
+                        new BottomSheetDialog(SongActivity.this, R.style.TransparentBottomSheetDialogTheme);
+
+
+                bottomSheetDialog.setOnShowListener(dialog -> {
+                    BottomSheetDialog d = (BottomSheetDialog) dialog;
+                    FrameLayout bottomSheet = d.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+                    if (bottomSheet != null) {
+                        bottomSheet.setBackground(null);
+                    }
+                });
+
 
                 View bottomSheetView;
                 bottomSheetView = getLayoutInflater().inflate(R.layout.settings, null);
+                bottomSheetView.setBackgroundColor(Color.TRANSPARENT);
                 bottomSheetDialog.setContentView(bottomSheetView);
 
                 bottomSheetDialog.show();
 
-                FrameLayout bottomSheet =
-                        bottomSheetDialog.findViewById(
-                                com.google.android.material.R.id.design_bottom_sheet);
 
-                if (bottomSheet != null) {
-                    bottomSheet.setBackgroundResource(android.R.color.transparent);
-                }
 
                 TextView t1 = bottomSheetView.findViewById(R.id.t1);
 
@@ -364,12 +359,12 @@ public class SongActivity extends AppCompatActivity {
                 LinearLayout all = bottomSheetView.findViewById(R.id.all);
                 _advancedCorners(bzout, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bzin, "#FFFFFF", 30, 30, 30, 30);
-                _advancedCorners(bg, "#EF5350", 30, 30, 30, 30);
-                _advancedCorners(bg2, "#EF5350", 30, 30, 30, 30);
-                _advancedCorners(bg3, "#EF5350", 30, 30, 30, 30);
-                _advancedCorners(bg4, "#EF5350", 30, 30, 30, 30);
-                _advancedCorners(color1, "#2196F3", 30, 30, 30, 30);
-                _advancedCorners(color2, "#4CAF50", 30, 30, 30, 30);
+                _advancedCorners(bg, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(bg2, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(bg3, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(bg4, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(color1, "#505050", 30, 30, 30, 30);
+                _advancedCorners(color2, "#5A422A", 30, 30, 30, 30);
                 _advancedCorners(color3, "#F44336", 30, 30, 30, 30);
                 _advancedCorners(color4, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(color5, "#000000", 30, 30, 30, 30);
@@ -476,8 +471,10 @@ public class SongActivity extends AppCompatActivity {
                         if (zoom < 35) {
                             zoom++;
                             textview2.setTextSize((float) zoom);
+                            textview1.setTextSize((float) zoom);
+                            textview_key.setTextSize((float) zoom);
                         } else {
-                            meiUtil.showMessage(getApplicationContext(), "bigger size");
+                            showMessage(getApplicationContext(), "bigger size");
                         }
                     }
                 });
@@ -486,8 +483,10 @@ public class SongActivity extends AppCompatActivity {
                         if (zoom > 14) {
                             zoom--;
                             textview2.setTextSize((float) zoom);
+                            textview1.setTextSize((float) zoom);
+                            textview_key.setTextSize((float) zoom);
                         } else {
-                            meiUtil.showMessage(getApplicationContext(), "smallest size");
+                            showMessage(getApplicationContext(), "smallest size");
                         }
                     }
                 });
@@ -499,21 +498,24 @@ public class SongActivity extends AppCompatActivity {
         imgFab1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                final com.google.android.material.bottomsheet.BottomSheetDialog bottomSheetDialog = new com.google.android.material.bottomsheet.BottomSheetDialog(SongActivity.this);
+                final BottomSheetDialog bottomSheetDialog =
+                        new BottomSheetDialog(SongActivity.this, R.style.TransparentBottomSheetDialogTheme);
+
+
+                bottomSheetDialog.setOnShowListener(dialog -> {
+                    BottomSheetDialog d = (BottomSheetDialog) dialog;
+                    FrameLayout bottomSheet = d.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+                    if (bottomSheet != null) {
+                        bottomSheet.setBackground(null);
+                    }
+                });
 
                 View bottomSheetView;
                 bottomSheetView = getLayoutInflater().inflate(R.layout.settings, null);
+                bottomSheetView.setBackgroundColor(Color.TRANSPARENT);
                 bottomSheetDialog.setContentView(bottomSheetView);
-
                 bottomSheetDialog.show();
 
-                FrameLayout bottomSheet =
-                        bottomSheetDialog.findViewById(
-                                com.google.android.material.R.id.design_bottom_sheet);
-
-                if (bottomSheet != null) {
-                    bottomSheet.setBackgroundResource(android.R.color.transparent);
-                }
 
                 TextView t1 = bottomSheetView.findViewById(R.id.t1);
 
@@ -570,14 +572,15 @@ public class SongActivity extends AppCompatActivity {
                 _advancedCorners(bg2, "#673AB7", 30, 30, 30, 30);
                 _advancedCorners(bg3, "#673AB7", 30, 30, 30, 30);
                 _advancedCorners(bg4, "#673AB7", 30, 30, 30, 30);
-                _advancedCorners(color1, "#2196F3", 30, 30, 30, 30);
-                _advancedCorners(color2, "#4CAF50", 30, 30, 30, 30);
+                _advancedCorners(color1, "#505050", 30, 30, 30, 30);
+                _advancedCorners(color2, "#5A422A", 30, 30, 30, 30);
                 _advancedCorners(color3, "#F44336", 30, 30, 30, 30);
                 _advancedCorners(color4, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(color5, "#000000", 30, 30, 30, 30);
-                _advancedCorners(back1, "#795548", 30, 30, 30, 30);
+                _advancedCorners(back1, "#E9D8BA", 30, 30, 30, 30);
                 _advancedCorners(back2, "#607D8B", 30, 30, 30, 30);
                 _advancedCorners(back3, "#FFFFFF", 30, 30, 30, 30);
+                _advancedCorners(back4, "#000000", 30, 30, 30, 30);
                 _advancedCorners(back5, "#2196F3", 30, 30, 30, 30);
                 back4.setBackground(new GradientDrawable() {
                     public GradientDrawable getIns(int a, int b, int c, int d) {
@@ -678,8 +681,10 @@ public class SongActivity extends AppCompatActivity {
                         if (zoom < 35) {
                             zoom++;
                             textview2.setTextSize((float) zoom);
+                            textview_key.setTextSize((float) zoom);
+                            textview1.setTextSize((float) zoom);
                         } else {
-                            meiUtil.showMessage(getApplicationContext(), "bigger size");
+                            showMessage(getApplicationContext(), "bigger size");
                         }
                     }
                 });
@@ -689,7 +694,7 @@ public class SongActivity extends AppCompatActivity {
                             zoom--;
                             textview2.setTextSize((float) zoom);
                         } else {
-                            meiUtil.showMessage(getApplicationContext(), "smallest size");
+                            showMessage(getApplicationContext(), "smallest size");
                         }
                     }
                 });
@@ -703,7 +708,7 @@ public class SongActivity extends AppCompatActivity {
             public void onClick(View v) {
                 getApplicationContext();
                 ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", textview1.getText().toString().concat(textview2.getText().toString())));
-                meiUtil.showMessage(getApplicationContext(), "copied");
+                showMessage(getApplicationContext(), "copied");
                 _showCustom(false);
             }
         });
@@ -712,7 +717,7 @@ public class SongActivity extends AppCompatActivity {
             public void onClick(View v) {
                 getApplicationContext();
                 ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", textview1.getText().toString().concat(textview2.getText().toString())));
-                meiUtil.showMessage(getApplicationContext(), "copied");
+                showMessage(getApplicationContext(), "copied");
                 _showCustom(false);
             }
         });
@@ -751,7 +756,7 @@ public class SongActivity extends AppCompatActivity {
     }
 
     public void _setup(final View _a, final String _b) {
-        _setRipple(_a, _b, meiUtil.getDip(getApplicationContext(), 18), "#FFFFFF");
+        _setRipple(_a, _b, getDip(18), "#FFFFFF");
         _a.setElevation(4f);
     }
 
@@ -770,12 +775,11 @@ public class SongActivity extends AppCompatActivity {
         }
     }
 
-
     public void _text_color() {
         if (color.getString("MEI", "").equals("blue")) {
-            textview1.setTextColor(0xFF2196F3);
-            textview_key.setTextColor(0xFF2196F3);
-            textview2.setTextColor(0xFF2196F3);
+            textview1.setTextColor(0xFF505050);
+            textview_key.setTextColor(0xFF505050);
+            textview2.setTextColor(0xFF505050);
         } else {
             if (color.getString("MEI", "").equals("red")) {
                 textview_key.setTextColor(0xFFF44336);
@@ -783,9 +787,9 @@ public class SongActivity extends AppCompatActivity {
                 textview2.setTextColor(0xFFF44336);
             }
             if (color.getString("MEI", "").equals("green")) {
-                textview1.setTextColor(0xFF00C853);
-                textview_key.setTextColor(0xFF00C853);
-                textview2.setTextColor(0xFF00C853);
+                textview1.setTextColor(0xFF5A422A);
+                textview_key.setTextColor(0xFF5A422A);
+                textview2.setTextColor(0xFF5A422A);
             }
             if (color.getString("MEI", "").equals("white")) {
                 textview1.setTextColor(0xFFFFFFFF);
@@ -802,15 +806,14 @@ public class SongActivity extends AppCompatActivity {
 
 
     public void _background_color() {
-        //Use this site to convert Hex colors to Rbg//
-        //https://www.rapidtables.com/convert/color/hex-to-rgb.html//
+
         if (background.getString("MEI", "").equals("brown")) {
             Window w = SongActivity.this.getWindow();
             w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
             w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
             w.setStatusBarColor(Color.parseColor("#795548"));
-            _advancedCorners(vscroll1, "#795548", 30, 30, 0, 0);
-            _advancedCorners(linear_status_bar, "#795548", 0, 0, 30, 30);
+            _advancedCorners(vscroll1, "#795548", 0, 0, 0, 0);
+            _advancedCorners(linear_status_bar, "#795548", 0, 0, 0, 0);
             final ObjectAnimator animator = ObjectAnimator.ofInt(_fab, "backgroundTint", Color.rgb(0, 121, 107), Color.rgb(121, 85, 72));
             animator.setDuration(2000L);
             animator.setEvaluator(new ArgbEvaluator());
@@ -829,8 +832,8 @@ public class SongActivity extends AppCompatActivity {
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
                 w.setStatusBarColor(Color.parseColor("#607D8B"));
-                _advancedCorners(vscroll1, "#607D8B", 30, 30, 0, 0);
-                _advancedCorners(linear_status_bar, "#607D8B", 0, 0, 30, 30);
+                _advancedCorners(vscroll1, "#607D8B", 0, 0, 0, 0);
+                _advancedCorners(linear_status_bar, "#607D8B", 0, 0, 0, 0);
                 final ObjectAnimator animator = ObjectAnimator.ofInt(_fab, "backgroundTint", Color.rgb(0, 121, 107), Color.rgb(96, 125, 139));
                 animator.setDuration(2000L);
                 animator.setEvaluator(new ArgbEvaluator());
@@ -849,8 +852,8 @@ public class SongActivity extends AppCompatActivity {
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
                 w.setStatusBarColor(Color.parseColor("#FFFFFF"));
-                _advancedCorners(vscroll1, "#FFFFFF", 30, 30, 0, 0);
-                _advancedCorners(linear_status_bar, "#FFFFFF", 0, 0, 30, 30);
+                _advancedCorners(vscroll1, "#FFFFFF", 0, 0, 0, 0);
+                _advancedCorners(linear_status_bar, "#FFFFFF", 0, 0, 0, 0);
                 final ObjectAnimator animator = ObjectAnimator.ofInt(_fab, "backgroundTint", Color.rgb(0, 121, 107), Color.rgb(238, 238, 238));
                 animator.setDuration(2000L);
                 animator.setEvaluator(new ArgbEvaluator());
@@ -869,8 +872,8 @@ public class SongActivity extends AppCompatActivity {
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
                 w.setStatusBarColor(Color.parseColor("#673AB7"));
-                _advancedCorners(vscroll1, "#673AB7", 30, 30, 0, 0);
-                _advancedCorners(linear_status_bar, "#673AB7", 0, 0, 30, 30);
+                _advancedCorners(vscroll1, "#673AB7", 0, 0, 0, 0);
+                _advancedCorners(linear_status_bar, "#673AB7", 0, 0, 0, 0);
                 final ObjectAnimator animator = ObjectAnimator.ofInt(_fab, "backgroundTint", Color.rgb(0, 121, 107), Color.rgb(103, 58, 183));
                 animator.setDuration(2000L);
                 animator.setEvaluator(new ArgbEvaluator());
@@ -889,8 +892,8 @@ public class SongActivity extends AppCompatActivity {
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
                 w.setStatusBarColor(Color.parseColor("#2196F3"));
-                _advancedCorners(vscroll1, "#2196F3", 30, 30, 0, 0);
-                _advancedCorners(linear_status_bar, "#2196F3", 0, 0, 30, 30);
+                _advancedCorners(vscroll1, "#2196F3", 0, 0, 0, 0);
+                _advancedCorners(linear_status_bar, "#2196F3", 0, 0, 0, 0);
                 final ObjectAnimator animator = ObjectAnimator.ofInt(_fab, "backgroundTint", Color.rgb(0, 121, 107), Color.rgb(103, 58, 183));
                 animator.setDuration(2000L);
                 animator.setEvaluator(new ArgbEvaluator());
@@ -920,12 +923,6 @@ public class SongActivity extends AppCompatActivity {
     }
 
 
-    public void _ActivityFont_(final String _name) {
-        FONT = "fonts/".concat(_name.concat(".ttf"));
-        overrideFonts(this, getWindow().getDecorView());
-
-    }
-
     private void overrideFonts(final android.content.Context context, final View v) {
 
         try {
@@ -951,15 +948,13 @@ public class SongActivity extends AppCompatActivity {
                 }
             }
         } catch (Exception e) {
-            showMessage(e.toString());
+
         }
 
     }
 
-
-    @Deprecated
-    public void showMessage(String _s) {
-        Toast.makeText(getApplicationContext(), _s, Toast.LENGTH_SHORT).show();
+    public void showMessage(Context context, String text) {
+        Toast.makeText(context, text, Toast.LENGTH_SHORT).show();
     }
 
     @Deprecated
@@ -1007,4 +1002,5 @@ public class SongActivity extends AppCompatActivity {
     public int getDisplayHeightPixels() {
         return getResources().getDisplayMetrics().heightPixels;
     }
+
 }

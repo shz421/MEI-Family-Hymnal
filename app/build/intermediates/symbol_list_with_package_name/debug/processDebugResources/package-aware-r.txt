@@ -3645,6 +3645,7 @@ layout abc_select_dialog_material
 layout abc_tooltip
 layout custom_dialog
 layout custom_fabs_view
+layout custom_fav
 layout debug
 layout design_bottom_navigation_item
 layout design_bottom_sheet_dialog
@@ -3729,7 +3730,6 @@ layout select_dialog_multichoice_material
 layout select_dialog_singlechoice_material
 layout settings
 layout song
-layout songs
 layout support_simple_spinner_dropdown_item
 mipmap ic_launcher
 plurals mtrl_badge_content_description
@@ -4214,6 +4214,7 @@ style MaterialAlertDialog_MaterialComponents_Title_Panel
 style MaterialAlertDialog_MaterialComponents_Title_Panel_CenterStacked
 style MaterialAlertDialog_MaterialComponents_Title_Text
 style MaterialAlertDialog_MaterialComponents_Title_Text_CenterStacked
+style NoShape
 style Platform_AppCompat
 style Platform_AppCompat_Light
 style Platform_MaterialComponents
@@ -4646,6 +4647,9 @@ style ThemeOverlay_MaterialComponents_TimePicker_Display_TextInputEditText
 style ThemeOverlay_MaterialComponents_Toolbar_Popup_Primary
 style ThemeOverlay_MaterialComponents_Toolbar_Primary
 style ThemeOverlay_MaterialComponents_Toolbar_Surface
+style TransparentAlertDialog
+style TransparentBottomSheetDialogTheme
+style TransparentBottomSheetStyle
 style Widget_AppCompat_ActionBar
 style Widget_AppCompat_ActionBar_Solid
 style Widget_AppCompat_ActionBar_TabBar

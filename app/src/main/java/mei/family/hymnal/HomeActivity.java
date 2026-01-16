@@ -24,8 +24,6 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.gson.Gson;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -113,7 +111,7 @@ public class HomeActivity extends AppCompatActivity {
         _setFullscreen();
         ImageView2.setColorFilter(Color.BLACK);
         ImageView3.setColorFilter(Color.BLACK);
-        _advancedCorners(linear, "#EF5350", 0, 0, 30, 30);
+        _advancedCorners(linear, "#42a7b9", 0, 0, 30, 30);
         _advancedCorners(linear8, "#F8BBD0", 50, 50, 50, 50);
         _advancedCorners(linear7, "#F8BBD0", 50, 50, 50, 50);
         _GettingData();
@@ -284,7 +282,7 @@ public class HomeActivity extends AppCompatActivity {
             LayoutInflater _inflater = getLayoutInflater();
             View _view = _v;
             if (_view == null) {
-                _view = _inflater.inflate(R.layout.songs, null);
+                _view = _inflater.inflate(R.layout.custom_fav, null);
             }
 
             final LinearLayout linear1 = _view.findViewById(R.id.linear1);

@@ -53,9 +53,7 @@ public class FavouriteActivity extends AppCompatActivity {
     }
 
     private void initializeLogic() {
-
         _LoadFavorites();
-
 
         listview1.setAdapter(new Listview1Adapter(datalist));
         ((BaseAdapter) listview1.getAdapter()).notifyDataSetChanged();
@@ -198,7 +196,7 @@ public class FavouriteActivity extends AppCompatActivity {
             LayoutInflater _inflater = getLayoutInflater();
             View _view = _v;
             if (_view == null) {
-                _view = _inflater.inflate(R.layout.songs, null);
+                _view = _inflater.inflate(R.layout.custom_fav, null);
             }
 
             final LinearLayout linear1 = _view.findViewById(R.id.linear1);

@@ -32,10 +32,6 @@
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\settings.xml"
     },
     {
-        "merged": "mei.family.hymnal.app-debug-31:/mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "mei.family.hymnal.app-main-33:/mipmap-xhdpi/ic_launcher.png"
-    },
-    {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_song.xml.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\song.xml"
     },
@@ -44,12 +40,20 @@
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\anim\\fade_in.xml"
     },
     {
+        "merged": "mei.family.hymnal.app-debug-31:/layout_home.xml.flat",
+        "source": "mei.family.hymnal.app-main-33:/layout/home.xml"
+    },
+    {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\mipmap-xhdpi_ic_launcher.png.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\mipmap-xhdpi\\ic_launcher.png"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_copy.png.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\copy.png"
+    },
+    {
+        "merged": "mei.family.hymnal.app-debug-31:/layout_custom_fav.xml.flat",
+        "source": "mei.family.hymnal.app-main-33:/layout/custom_fav.xml"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_songs.xml.flat",
@@ -72,16 +76,24 @@
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\hcc_logo.png"
     },
     {
+        "merged": "mei.family.hymnal.app-debug-31:/layout_search.xml.flat",
+        "source": "mei.family.hymnal.app-main-33:/layout/search.xml"
+    },
+    {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_search.xml.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\search.xml"
+    },
+    {
+        "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_home.xml.flat",
+        "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\home.xml"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_clear.png.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\drawable-xhdpi\\clear.png"
     },
     {
-        "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_home.xml.flat",
-        "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\home.xml"
+        "merged": "mei.family.hymnal.app-debug-31:/layout_custom_fabs_view.xml.flat",
+        "source": "mei.family.hymnal.app-main-33:/layout/custom_fabs_view.xml"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\anim_fade_out.xml.flat",
@@ -94,6 +106,10 @@
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\layout_main.xml.flat",
         "source": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-main-33:\\layout\\main.xml"
+    },
+    {
+        "merged": "mei.family.hymnal.app-debug-31:/layout_favourite.xml.flat",
+        "source": "mei.family.hymnal.app-main-33:/layout/favourite.xml"
     },
     {
         "merged": "C:\\Users\\TY Computers\\.gradle\\daemon\\9.0-milestone-1\\mei.family.hymnal.app-debug-31:\\drawable-xhdpi_bookmark.xml.flat",

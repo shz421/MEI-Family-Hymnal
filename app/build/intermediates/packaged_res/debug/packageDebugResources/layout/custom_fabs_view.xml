@@ -31,7 +31,7 @@
 				android:layout_marginBottom="8dp"
 				android:paddingLeft="10dp"
 				android:paddingRight="10dp"
-				android:background="#2196F3"
+				android:background="#42a7b9"
 				android:gravity="center_horizontal|center_vertical"
 				android:text="Share"
 				android:textSize="12sp"
@@ -45,7 +45,7 @@
 				android:layout_height="36dp"
 				android:layout_marginRight="8dp"
 				android:padding="8dp"
-				android:background="#2196F3"
+				android:background="#42a7b9"
 				android:src="@drawable/share"
 				android:scaleType="fitCenter" />
 		</LinearLayout>
@@ -68,7 +68,7 @@
 				android:layout_marginBottom="8dp"
 				android:paddingLeft="10dp"
 				android:paddingRight="10dp"
-				android:background="#00BCD4"
+				android:background="#42a7b9"
 				android:gravity="center_horizontal|center_vertical"
 				android:text="Copy"
 				android:textSize="12sp"
@@ -82,7 +82,7 @@
 				android:layout_height="36dp"
 				android:layout_marginRight="8dp"
 				android:padding="8dp"
-				android:background="#00BCD4"
+				android:background="#42a7b9"
 				android:src="@drawable/copy"
 				android:scaleType="fitCenter" />
 		</LinearLayout>
@@ -105,7 +105,7 @@
 				android:layout_marginBottom="8dp"
 				android:paddingLeft="10dp"
 				android:paddingRight="10dp"
-				android:background="#4CAF50"
+				android:background="#42a7b9"
 				android:gravity="center_horizontal|center_vertical"
 				android:text="settings"
 				android:textSize="12sp"
@@ -119,7 +119,7 @@
 				android:layout_height="36dp"
 				android:layout_marginRight="8dp"
 				android:padding="8dp"
-				android:background="#4CAF50"
+				android:background="#42a7b9"
 				android:src="@drawable/settings"
 				android:scaleType="fitCenter" />
 		</LinearLayout>
