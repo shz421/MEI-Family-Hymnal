@@ -76,6 +76,7 @@ id textview_key
 id title
 id vscroll1
 layout custom_fabs_view
+layout custom_fav
 layout debug
 layout favourite
 layout home
@@ -83,10 +84,13 @@ layout main
 layout search
 layout settings
 layout song
-layout songs
 mipmap ic_launcher
 string app_name
 style AppTheme
 style AppTheme.AppBarOverlay
 style AppTheme.PopupOverlay
 style FadeAnimation
+style NoShape
+style TransparentAlertDialog
+style TransparentBottomSheetDialogTheme
+style TransparentBottomSheetStyle

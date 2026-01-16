@@ -9,7 +9,7 @@
 		android:id="@+id/linear_status_bar"
 		android:layout_width="match_parent"
 		android:layout_height="28dp"
-		android:background="#EF5350"
+		android:background="#42a7b9"
 		android:orientation="horizontal" />
 	<LinearLayout
 		android:id="@+id/linear"
@@ -18,7 +18,7 @@
 		android:layout_marginLeft="3dp"
 		android:layout_marginRight="3dp"
 		android:padding="5dp"
-		android:background="#EF5350"
+		android:background="#42a7b9"
 		android:gravity="center_vertical"
 		android:orientation="horizontal">
 		<TextView
@@ -86,6 +86,6 @@
 			android:paddingLeft="3dp"
 			android:paddingRight="3dp"
 			android:choiceMode="none"
-			tools:listitem="@layout/songs" />
+			tools:listitem="@layout/custom_fav" />
 	</LinearLayout>
 </LinearLayout>

@@ -1,10 +1,11 @@
 <LinearLayout
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools"
-	android:layout_width="match_parent"
-	android:layout_height="match_parent"
-	android:orientation="vertical">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/transparent"
+    android:orientation="vertical">
 	<LinearLayout
 		android:id="@+id/all"
 		android:layout_width="match_parent"
@@ -17,7 +18,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:padding="15dp"
-			android:background="#29B6F6"
+			android:background="#3c99ba"
 			android:gravity="center_horizontal|center_vertical"
 			android:orientation="vertical">
 			<LinearLayout
@@ -201,7 +202,7 @@
 					android:layout_height="40dp"
 					android:layout_marginRight="5dp"
 					android:padding="1dp"
-					android:background="#2196F3"
+					android:background="#505050"
 					android:gravity="center_horizontal|center_vertical"
 					android:orientation="vertical" />
 				<LinearLayout
@@ -209,7 +210,7 @@
 					android:layout_width="40dp"
 					android:layout_height="40dp"
 					android:padding="1dp"
-					android:background="#00C853"
+					android:background="#5A422A"
 					android:gravity="center_horizontal|center_vertical"
 					android:orientation="vertical" />
 				<LinearLayout
@@ -274,7 +275,7 @@
 					android:layout_height="40dp"
 					android:layout_marginRight="5dp"
 					android:padding="1dp"
-					android:background="#795548"
+					android:background="#E9D8BA"
 					android:gravity="center_horizontal|center_vertical"
 					android:orientation="vertical" />
 				<LinearLayout
@@ -291,7 +292,7 @@
 					android:layout_height="40dp"
 					android:layout_marginLeft="5dp"
 					android:padding="1dp"
-					android:background="#03A9F4"
+					android:background="#1B3D63"
 					android:gravity="center_horizontal|center_vertical"
 					android:orientation="vertical" />
 				<LinearLayout
@@ -309,7 +310,7 @@
 					android:layout_height="40dp"
 					android:layout_marginLeft="5dp"
 					android:padding="1dp"
-					android:background="#673AB7"
+					android:background="#000000"
 					android:gravity="center_horizontal|center_vertical"
 					android:orientation="vertical" />
 			</LinearLayout>

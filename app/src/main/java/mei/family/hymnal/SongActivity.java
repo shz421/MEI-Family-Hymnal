@@ -146,7 +146,7 @@ public class SongActivity extends AppCompatActivity {
         if (background.getString("MEI", "").equals("brown")) {
 
         } else {
-            if (background.getString("MEI", "").equals("grey")) {
+            if (background.getString("MEI", "").equals("black")) {
 
             }
             if (background.getString("MEI", "").equals("white")) {
@@ -267,19 +267,18 @@ public class SongActivity extends AppCompatActivity {
         imgFab1 = cv.findViewById(R.id.imageview1);
         imgFab2 = cv.findViewById(R.id.imageview2);
         imgFab3 = cv.findViewById(R.id.imageview3);
-
         final LinearLayout l1 = cv.findViewById(R.id.linear1);
 
         _removeView(l1);
-
         ((ViewGroup) _fab.getParent()).addView(l1);
-        _setup(textFab1, "#42a7b9");
-        _setup(textFab2, "#42a7b9");
-        _setup(textFab3, "#42a7b9");
+        _setup(textFab1, "#FFFFFF");
+        _setup(textFab2, "#FFFFFF");
+        _setup(textFab3, "#FFFFFF");
 
-        _setup(imgFab1, "#42a7b9");
-        _setup(imgFab2, "#42a7b9");
-        _setup(imgFab3, "#42a7b9");
+        _setup(imgFab1, "#FFFFFF");
+        _setup(imgFab2, "#FFFFFF");
+        _setup(imgFab3, "#FFFFFF");
+
         textFab1.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/mue.ttf"), 1);
         textFab2.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/mue.ttf"), 1);
         textFab3.setTypeface(Typeface.createFromAsset(getAssets(), "fonts/mue.ttf"), 1);
@@ -309,67 +308,45 @@ public class SongActivity extends AppCompatActivity {
 
 
                 TextView t1 = bottomSheetView.findViewById(R.id.t1);
-
                 TextView t2 = bottomSheetView.findViewById(R.id.t2);
-
                 TextView t3 = bottomSheetView.findViewById(R.id.t3);
-
                 TextView t4 = bottomSheetView.findViewById(R.id.t4);
-
                 TextView text1 = bottomSheetView.findViewById(R.id.text1);
-
                 TextView text4 = bottomSheetView.findViewById(R.id.text4);
-
                 TextView bzin = bottomSheetView.findViewById(R.id.bzin);
-
                 TextView bzout = bottomSheetView.findViewById(R.id.bzout);
-
                 LinearLayout bg = bottomSheetView.findViewById(R.id.bg);
-
                 LinearLayout bg2 = bottomSheetView.findViewById(R.id.bg2);
 
                 LinearLayout bg3 = bottomSheetView.findViewById(R.id.bg3);
-
                 LinearLayout bg4 = bottomSheetView.findViewById(R.id.bg4);
-
                 LinearLayout color1 = bottomSheetView.findViewById(R.id.color1);
-
                 LinearLayout color2 = bottomSheetView.findViewById(R.id.color2);
-
                 LinearLayout color3 = bottomSheetView.findViewById(R.id.color3);
-
                 LinearLayout color4 = bottomSheetView.findViewById(R.id.color4);
-
                 LinearLayout color5 = bottomSheetView.findViewById(R.id.color5);
-
                 LinearLayout back1 = bottomSheetView.findViewById(R.id.back1);
-
                 LinearLayout back2 = bottomSheetView.findViewById(R.id.back2);
-
                 LinearLayout back3 = bottomSheetView.findViewById(R.id.back3);
-
                 LinearLayout back4 = bottomSheetView.findViewById(R.id.back4);
-
                 LinearLayout back5 = bottomSheetView.findViewById(R.id.back5);
-
                 LinearLayout font1 = bottomSheetView.findViewById(R.id.font1);
-
                 LinearLayout font4 = bottomSheetView.findViewById(R.id.font4);
-
                 LinearLayout all = bottomSheetView.findViewById(R.id.all);
+
                 _advancedCorners(bzout, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bzin, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bg, "#42a7b9", 30, 30, 30, 30);
                 _advancedCorners(bg2, "#42a7b9", 30, 30, 30, 30);
                 _advancedCorners(bg3, "#42a7b9", 30, 30, 30, 30);
                 _advancedCorners(bg4, "#42a7b9", 30, 30, 30, 30);
-                _advancedCorners(color1, "#505050", 30, 30, 30, 30);
+                _advancedCorners(color1, "#2ab51d", 30, 30, 30, 30);
                 _advancedCorners(color2, "#5A422A", 30, 30, 30, 30);
                 _advancedCorners(color3, "#F44336", 30, 30, 30, 30);
                 _advancedCorners(color4, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(color5, "#000000", 30, 30, 30, 30);
                 _advancedCorners(back1, "#795548", 30, 30, 30, 30);
-                _advancedCorners(back2, "#607D8B", 30, 30, 30, 30);
+                _advancedCorners(back2, "#000000", 30, 30, 30, 30);
                 _advancedCorners(back3, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(back5, "#2196F3", 30, 30, 30, 30);
                 back4.setBackground(new GradientDrawable() {
@@ -432,7 +409,7 @@ public class SongActivity extends AppCompatActivity {
                 });
                 back2.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("MEI", "grey").commit();
+                        background.edit().putString("MEI", "black").commit();
                         _background_color();
                     }
                 });
@@ -568,17 +545,17 @@ public class SongActivity extends AppCompatActivity {
                 LinearLayout all = bottomSheetView.findViewById(R.id.all);
                 _advancedCorners(bzout, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(bzin, "#FFFFFF", 30, 30, 30, 30);
-                _advancedCorners(bg, "#673AB7", 30, 30, 30, 30);
-                _advancedCorners(bg2, "#673AB7", 30, 30, 30, 30);
-                _advancedCorners(bg3, "#673AB7", 30, 30, 30, 30);
-                _advancedCorners(bg4, "#673AB7", 30, 30, 30, 30);
-                _advancedCorners(color1, "#505050", 30, 30, 30, 30);
+                _advancedCorners(bg, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(bg2, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(bg3, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(bg4, "#42a7b9", 30, 30, 30, 30);
+                _advancedCorners(color1, "#2ab51d", 30, 30, 30, 30);
                 _advancedCorners(color2, "#5A422A", 30, 30, 30, 30);
                 _advancedCorners(color3, "#F44336", 30, 30, 30, 30);
                 _advancedCorners(color4, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(color5, "#000000", 30, 30, 30, 30);
                 _advancedCorners(back1, "#E9D8BA", 30, 30, 30, 30);
-                _advancedCorners(back2, "#607D8B", 30, 30, 30, 30);
+                _advancedCorners(back2, "#000000", 30, 30, 30, 30);
                 _advancedCorners(back3, "#FFFFFF", 30, 30, 30, 30);
                 _advancedCorners(back4, "#000000", 30, 30, 30, 30);
                 _advancedCorners(back5, "#2196F3", 30, 30, 30, 30);
@@ -642,7 +619,7 @@ public class SongActivity extends AppCompatActivity {
                 });
                 back2.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        background.edit().putString("MEI", "grey").commit();
+                        background.edit().putString("MEI", "black").commit();
                         _background_color();
                     }
                 });
@@ -777,9 +754,9 @@ public class SongActivity extends AppCompatActivity {
 
     public void _text_color() {
         if (color.getString("MEI", "").equals("blue")) {
-            textview1.setTextColor(0xFF505050);
-            textview_key.setTextColor(0xFF505050);
-            textview2.setTextColor(0xFF505050);
+            textview1.setTextColor(0xFF2ab51d);
+            textview_key.setTextColor(0xFF2ab51d);
+            textview2.setTextColor(0xFF2ab51d);
         } else {
             if (color.getString("MEI", "").equals("red")) {
                 textview_key.setTextColor(0xFFF44336);
@@ -804,6 +781,28 @@ public class SongActivity extends AppCompatActivity {
         }
     }
 
+    public void _highlightSelected(final View _selected, final ArrayList<View> _allViews, final String _borderColor) {
+
+        for (View view : _allViews) {
+            if (view instanceof LinearLayout) {
+                LinearLayout layout = (LinearLayout) view;
+                GradientDrawable gd = (GradientDrawable) layout.getBackground();
+                if (gd != null) {
+                    gd.setStroke(0, Color.TRANSPARENT);
+                }
+            }
+        }
+
+
+        if (_selected instanceof LinearLayout) {
+            LinearLayout layout = (LinearLayout) _selected;
+            GradientDrawable gd = (GradientDrawable) layout.getBackground();
+            if (gd != null) {
+
+                gd.setStroke((int) getDip(3), Color.parseColor(_borderColor));
+            }
+        }
+    }
 
     public void _background_color() {
 
@@ -827,13 +826,13 @@ public class SongActivity extends AppCompatActivity {
             });
             animator.start();
         } else {
-            if (background.getString("MEI", "").equals("grey")) {
+            if (background.getString("MEI", "").equals("black")) {
                 Window w = SongActivity.this.getWindow();
                 w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
                 w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-                w.setStatusBarColor(Color.parseColor("#607D8B"));
-                _advancedCorners(vscroll1, "#607D8B", 0, 0, 0, 0);
-                _advancedCorners(linear_status_bar, "#607D8B", 0, 0, 0, 0);
+                w.setStatusBarColor(Color.parseColor("#000000"));
+                _advancedCorners(vscroll1, "#000000", 0, 0, 0, 0);
+                _advancedCorners(linear_status_bar, "#000000", 0, 0, 0, 0);
                 final ObjectAnimator animator = ObjectAnimator.ofInt(_fab, "backgroundTint", Color.rgb(0, 121, 107), Color.rgb(96, 125, 139));
                 animator.setDuration(2000L);
                 animator.setEvaluator(new ArgbEvaluator());
